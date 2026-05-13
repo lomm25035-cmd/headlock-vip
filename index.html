@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,initial-scale=1.0">
+
+<title>SMART PANEL 🔥</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Consolas;
+-webkit-tap-highlight-color:transparent;
+}
+
+body{
+
+background:
+radial-gradient(circle at top,
+#2a0000,
+#120000,
+#000);
+
+color:#ff4d4d;
+
+padding:12px;
+
+overflow-x:hidden;
+
+min-height:100vh;
+
+}
+
+/* NEON */
+
+body::before{
+
+content:"";
+
+position:fixed;
+
+inset:0;
+
+border:3px solid #ff0000;
+
+border-radius:18px;
+
+pointer-events:none;
+
+box-shadow:
+
+0 0 20px #ff0000,
+
+0 0 40px #ff0000,
+
+inset 0 0 10px #ff0000;
+
+z-index:99999;
+
+}
+
+/* PANEL */
+
+.panel{
+
+max-width:560px;
+
+margin:auto;
+
+padding-bottom:200px;
+
+}
+
+/* CARD */
+
+.card{
+
+background:
+linear-gradient(
+180deg,
+rgba(30,0,0,.95),
+rgba(10,0,0,.95)
+);
+
+border:2px solid rgba(255,0,0,.35);
+
+border-radius:24px;
+
+padding:18px;
+
+margin-bottom:18px;
+
+box-shadow:
+
+0 0 18px rgba(255,0,0,.2),
+
+inset 0 0 10px rgba(255,0,0,.1);
+
+}
+
+/* TITLE */
+
+.title{
+
+font-size:30px;
+
+font-weight:bold;
+
+text-align:center;
+
+margin-bottom:14px;
+
+text-shadow:
+0 0 15px #ff0000;
+
+}
+
+/* LOGO */
+
+.logo{
+
+font-size:88px;
+
+text-align:center;
+
+margin-bottom:12px;
+
+}
+
+/* INPUT */
+
+input{
+
+width:100%;
+
+height:56px;
+
+background:#180000;
+
+border:2px solid #ff0000;
+
+border-radius:18px;
+
+padding:14px;
+
+font-size:16px;
+
+color:#ff4d4d;
+
+outline:none;
+
+margin-bottom:14px;
+
+box-shadow:
+
+0 0 12px rgba(255,0,0,.25),
+
+inset 0 0 8px rgba(255,0,0,.1);
+
+}
+
+/* BUTTON */
+
+button{
+
+width:100%;
+
+height:56px;
+
+border:none;
+
+border-radius:18px;
+
+background:
+linear-gradient(
+90deg,
+#ff0000,
+#ff4444
+);
+
+color:#fff;
+
+font-size:17px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+box-shadow:
+
+0 0 16px rgba(255,0,0,.4),
+
+0 0 35px rgba(255,0,0,.2);
+
+}
+
+/* BOX */
+
+.key-box{
+
+margin-top:14px;
+
+background:#180000;
+
+border:2px solid #ff0000;
+
+border-radius:18px;
+
+padding:16px;
+
+text-align:center;
+
+font-size:18px;
+
+font-weight:bold;
+
+word-break:break-all;
+
+color:#ff4d4d;
+
+}
+
+/* GRID */
+
+.grid{
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:14px;
+
+margin-top:14px;
+
+}
+
+/* FUNCTION */
+
+.func{
+
+border:2px solid rgba(255,0,0,.35);
+
+border-radius:18px;
+
+padding:16px 12px 24px 12px;
+
+text-align:center;
+
+background:#120000;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:space-between;
+
+align-items:center;
+
+min-height:165px;
+
+}
+
+/* ICON */
+
+.func-icon{
+
+font-size:34px;
+
+margin-bottom:12px;
+
+}
+
+/* TEXT */
+
+.func-name{
+
+font-size:15px;
+
+font-weight:bold;
+
+line-height:1.5;
+
+margin-bottom:18px;
+
+}
+
+/* SWITCH */
+
+.switch{
+
+position:relative;
+
+width:68px;
+
+height:36px;
+
+margin-top:8px;
+
+}
+
+.switch input{
+
+display:none;
+
+}
+
+.slider{
+
+position:absolute;
+
+inset:0;
+
+background:#220000;
+
+border:2px solid #ff0000;
+
+border-radius:50px;
+
+}
+
+.slider:before{
+
+content:"";
+
+position:absolute;
+
+width:24px;
+height:24px;
+
+left:4px;
+top:4px;
+
+background:#ff0000;
+
+border-radius:50%;
+
+transition:.3s;
+
+box-shadow:
+0 0 12px #ff0000;
+
+}
+
+.switch input:checked + .slider:before{
+
+transform:translateX(30px);
+
+}
+
+/* RANGE */
+
+.range-box{
+
+margin-top:20px;
+
+}
+
+.range-title{
+
+text-align:center;
+
+font-size:18px;
+
+font-weight:bold;
+
+margin-bottom:14px;
+
+}
+
+.range-box input{
+
+height:auto;
+
+margin-top:10px;
+
+}
+
+.range-text{
+
+text-align:center;
+
+margin-top:10px;
+
+font-size:20px;
+
+font-weight:bold;
+
+}
+
+/* ECG */
+
+.ecg{
+
+width:100%;
+
+height:80px;
+
+overflow:hidden;
+
+margin-top:14px;
+
+}
+
+.ecg svg{
+
+width:200%;
+
+height:100%;
+
+animation:move 3s linear infinite;
+
+}
+
+.ecg path{
+
+fill:none;
+
+stroke:#ff0000;
+
+stroke-width:4;
+
+filter:
+drop-shadow(
+0 0 8px #ff0000
+);
+
+}
+
+@keyframes move{
+
+0%{
+transform:translateX(0);
+}
+
+100%{
+transform:translateX(-50%);
+}
+
+}
+
+/* GAME */
+
+.game-grid{
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:14px;
+
+margin-top:15px;
+
+}
+
+.game{
+
+border:2px solid rgba(255,0,0,.35);
+
+border-radius:20px;
+
+padding:14px;
+
+text-align:center;
+
+background:#120000;
+
+cursor:pointer;
+
+}
+
+.game img{
+
+width:70px;
+
+margin-bottom:10px;
+
+}
+
+/* FPS */
+
+.fps{
+
+font-size:28px;
+
+text-align:center;
+
+font-weight:bold;
+
+margin-top:10px;
+
+text-shadow:
+0 0 10px #ff0000;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="panel">
+
+<!-- LOGIN -->
+
+<div class="card"
+id="loginPage">
+
+<div class="logo">
+
+🔥
+
+</div>
+
+<div class="title">
+
+SMART PANEL
+
+</div>
+
+<input
+type="text"
+id="keyInput"
+placeholder="NHẬP KEY">
+
+<button onclick="login()">
+
+ĐĂNG NHẬP
+
+</button>
+
+</div>
+
+<!-- PANEL -->
+
+<div id="panel"
+style="display:none;">
+
+<!-- INFO -->
+
+<div class="card">
+
+<div class="title">
+
+👑 PANEL VIP
+
+</div>
+
+<button onclick="logout()">
+
+ĐĂNG XUẤT
+
+</button>
+
+<div class="key-box"
+id="showKey">
+
+KEY
+
+</div>
+
+<div class="key-box"
+id="deviceBox">
+
+DEVICE
+
+</div>
+
+<div class="key-box"
+id="timeKey">
+
+0D 0H 0M 0S
+
+</div>
+
+</div>
+
+<!-- FUNCTIONS -->
+
+<div class="card">
+
+<div class="title">
+
+⚙ CHỨC NĂNG
+
+</div>
+
+<div class="grid">
+
+<div class="func">
+
+<div class="func-icon">
+🎯
+</div>
+
+<div class="func-name">
+
+HEADLOCK
+
+</div>
+
+<label class="switch">
+
+<input type="checkbox">
+
+<span class="slider"></span>
+
+</label>
+
+</div>
+
+<div class="func">
+
+<div class="func-icon">
+🔥
+</div>
+
+<div class="func-name">
+
+BÁM ĐẦU
+
+</div>
+
+<label class="switch">
+
+<input type="checkbox">
+
+<span class="slider"></span>
+
+</label>
+
+</div>
+
+<div class="func">
+
+<div class="func-icon">
+📱
+</div>
+
+<div class="func-name">
+
+NHẠY MÀN
+
+</div>
+
+<label class="switch">
+
+<input type="checkbox">
+
+<span class="slider"></span>
+
+</label>
+
+</div>
+
+<div class="func">
+
+<div class="func-icon">
+🧠
+</div>
+
+<div class="func-name">
+
+NHẸ TÂM
+
+</div>
+
+<label class="switch">
+
+<input type="checkbox">
+
+<span class="slider"></span>
+
+</label>
+
+</div>
+
+<div class="func">
+
+<div class="func-icon">
+⚡
+</div>
+
+<div class="func-name">
+
+GIẢM DELAY
+
+</div>
+
+<label class="switch">
+
+<input type="checkbox">
+
+<span class="slider"></span>
+
+</label>
+
+</div>
+
+<div class="func">
+
+<div class="func-icon">
+🚀
+</div>
+
+<div class="func-name">
+
+TỐI ƯU MÁY
+
+</div>
+
+<label class="switch">
+
+<input type="checkbox">
+
+<span class="slider"></span>
+
+</label>
+
+</div>
+
+</div>
+
+<!-- RANGE -->
+
+<div class="range-box">
+
+<div class="range-title">
+
+TỈ LỆ HEADSHOT
+
+</div>
+
+<input
+type="range"
+min="0"
+max="100"
+value="80"
+id="hsRange">
+
+<div class="range-text"
+id="rangeText">
+
+80%
+
+</div>
+
+</div>
+
+</div>
+
+<!-- GAME -->
+
+<div class="card">
+
+<div class="title">
+
+🎮 GAME
+
+</div>
+
+<div class="game-grid">
+
+<div class="game"
+onclick="openFF()">
+
+<img src="https://i.imgur.com/W7QZ8pH.png">
+
+<div>FREE FIRE</div>
+
+</div>
+
+<div class="game"
+onclick="openFFMAX()">
+
+<img src="https://i.imgur.com/W7QZ8pH.png">
+
+<div>FREE FIRE MAX</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- FPS -->
+
+<div class="card">
+
+<div class="title">
+
+📊 FPS
+
+</div>
+
+<div class="fps"
+id="fps">
+
+120 FPS
+
+</div>
+
+<div class="ecg">
+
+<svg viewBox="0 0 1000 100">
+
+<path d="
+M0 50
+L40 50
+L60 10
+L80 90
+L100 50
+L140 50
+L160 10
+L180 90
+L200 50
+L1000 50
+"/>
+
+</svg>
+
+</div>
+
+</div>
+
+</div>
+
+<script type="module">
+
+import {
+initializeApp
+}
+from
+"https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+
+import {
+getDatabase,
+ref,
+get,
+update
+}
+from
+"https://www.gstatic.com/firebasejs/12.13.0/firebase-database.js";
+
+/* FIREBASE */
+
+const firebaseConfig = {
+
+apiKey:
+"AIzaSyBU9c-W9aIy-l2soskbXAZbdHLOOom8Cks",
+
+authDomain:
+"duchuykey.firebaseapp.com",
+
+databaseURL:
+"https://duchuykey-default-rtdb.firebaseio.com",
+
+projectId:
+"duchuykey",
+
+storageBucket:
+"duchuykey.firebasestorage.app",
+
+messagingSenderId:
+"674334923476",
+
+appId:
+"1:674334923476:web:d90bd3cf6c5c108b673941"
+
+};
+
+const app =
+initializeApp(firebaseConfig);
+
+const db =
+getDatabase(app);
+
+/* DEVICE */
+
+let device =
+localStorage.getItem(
+"my_device"
+);
+
+if(!device){
+
+device =
+"DEVICE"
++
+Math.random()
+.toString(36)
+.substring(2,12)
+.toUpperCase();
+
+localStorage.setItem(
+"my_device",
+device
+);
+
+}
+
+/* LOGIN */
+
+window.login =
+async function(){
+
+const key =
+document.getElementById(
+"keyInput"
+).value.trim();
+
+if(!key){
+
+alert("NHẬP KEY");
+
+return;
+
+}
+
+const snap =
+await get(
+ref(db,"keys/" + key)
+);
+
+if(!snap.exists()){
+
+alert("KEY KHÔNG TỒN TẠI");
+
+return;
+
+}
+
+const data =
+snap.val();
+
+if(
+Date.now()
+>=
+Number(data.expire)
+){
+
+alert("KEY HẾT HẠN");
+
+return;
+
+}
+
+if(
+data.device
+&&
+data.device !== device
+){
+
+alert("KEY ĐÃ KHOÁ THIẾT BỊ");
+
+return;
+
+}
+
+if(!data.device){
+
+await update(
+ref(db,"keys/" + key),
+{
+device:device
+}
+);
+
+}
+
+/* SHOW */
+
+document.getElementById(
+"loginPage"
+).style.display =
+"none";
+
+document.getElementById(
+"panel"
+).style.display =
+"block";
+
+document.getElementById(
+"showKey"
+).innerText =
+key;
+
+document.getElementById(
+"deviceBox"
+).innerText =
+device;
+
+/* TIME */
+
+startCountdown(
+Number(data.expire)
+);
+
+}
+
+/* COUNTDOWN */
+
+function startCountdown(expire){
+
+clearInterval(window.timer);
+
+window.timer =
+setInterval(()=>{
+
+const remain =
+expire - Date.now();
+
+if(remain <= 0){
+
+document.getElementById(
+"timeKey"
+).innerText =
+"HẾT HẠN";
+
+clearInterval(window.timer);
+
+return;
+
+}
+
+let d =
+Math.floor(
+remain / 86400000
+);
+
+let h =
+Math.floor(
+(remain % 86400000)
+/ 3600000
+);
+
+let m =
+Math.floor(
+(remain % 3600000)
+/ 60000
+);
+
+let s =
+Math.floor(
+(remain % 60000)
+/ 1000
+);
+
+document.getElementById(
+"timeKey"
+).innerText =
+
+d+"D "+
+h+"H "+
+m+"M "+
+s+"S";
+
+},1000);
+
+}
+
+/* LOGOUT */
+
+window.logout =
+function(){
+
+location.reload();
+
+}
+
+/* FPS */
+
+setInterval(()=>{
+
+document.getElementById(
+"fps"
+).innerText =
+
+(
+90 +
+Math.floor(
+Math.random()*140
+)
+)
++
+" FPS";
+
+},1000);
+
+/* RANGE */
+
+const range =
+document.getElementById(
+"hsRange"
+);
+
+range.oninput =
+function(){
+
+document.getElementById(
+"rangeText"
+).innerText =
+
+this.value + "%";
+
+}
+
+/* APPSTORE */
+
+window.openFF =
+function(){
+
+window.open(
+"https://apps.apple.com/app/free-fire/id1300146617"
+);
+
+}
+
+window.openFFMAX =
+function(){
+
+window.open(
+"https://apps.apple.com/app/garena-free-fire-max/id1480516829"
+);
+
+}
+
+</script>
+
+</body>
+
+</html>
